@@ -22,7 +22,7 @@ label{display:flex;align-items:center;gap:14px;width:100%;font-size:15px;pointer
 <div id="load">טוען צילומי שמיים<i><b id="bar"></b></i></div>
 <script>
 if(!document.createElement('canvas').getContext('webgl2'))document.querySelector('#load').textContent='הדפדפן הזה לא תומך בגרפיקה תלת־ממדית. אפשר לפתוח את הדף בטלפון או ב־Quest.';
-if(/[?&]net/.test(location.search))Promise.all(['kloofendal_48d_partly_cloudy_puresky','the_sky_is_on_fire','rogland_clear_night','quarry_cloudy'].map(async n=>{try{const r=await fetch('https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/'+n+'.jpg?from=skyroom'),b=await r.blob(),i=await createImageBitmap(b);return n+' OK '+(b.size/1e6).toFixed(1)+'MB '+i.width+'x'+i.height+' len='+r.headers.get('content-length')}catch(e){return n+' FAIL '+e.message}})).then(a=>{document.querySelector('#load').textContent=a.join(' | ')});
+{const L=new URLSearchParams(location.search).get('net');if(L)Promise.all(L.split(',').map(async n=>{const o=[];try{const r=await fetch('https://dl.polyhaven.org/file/ph-assets/HDRIs/'+n);const b=await r.blob();o.push(n,r.status,(b.size/1e6).toFixed(1)+'MB')}catch(e){o.push(n,'FAIL',e.message);try{const r=await fetch('https://dl.polyhaven.org/file/ph-assets/HDRIs/'+n,{mode:'no-cors'});const b=await r.blob();o.push('nocors',r.type)}catch(e){o.push('nocors FAIL')}}return o.join(' ')})).then(a=>{document.querySelector('#load').textContent='v5 '+a.join(' | ')})}
 </script>
 <script type="module">/**
  * @license
