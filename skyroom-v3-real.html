@@ -20,6 +20,10 @@ label{display:flex;align-items:center;gap:14px;width:100%;font-size:15px;pointer
 <main><header><div><h1>שמיים בחדר</h1><p id="name"></p></div><button id="snd" type="button"></button></header>
 <footer><button id="enter" type="button" hidden disabled>פתח את התקרה שלי</button><label>כמה לפתוח<input id="open" type="range" min="10" max="100"></label><div id="worlds" role="radiogroup" aria-label="עולמות"></div><p id="note"></p><p id="cr">שמיים: Poly Haven (CC0) · דגים: Microsoft (CC0), Babylon.js (CC BY 4.0)</p></footer></main>
 <div id="load">טוען צילומי שמיים<i><b id="bar"></b></i></div>
+<script>
+if(!document.createElement('canvas').getContext('webgl2'))document.querySelector('#load').textContent='הדפדפן הזה לא תומך בגרפיקה תלת־ממדית. אפשר לפתוח את הדף בטלפון או ב־Quest.';
+if(/[?&]net/.test(location.search))Promise.all(['kloofendal_48d_partly_cloudy_puresky','the_sky_is_on_fire','rogland_clear_night','quarry_cloudy'].map(async n=>{try{const r=await fetch('https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/'+n+'.jpg'),b=await r.blob(),i=await createImageBitmap(b);return n+' OK '+(b.size/1e6).toFixed(1)+'MB '+i.width+'x'+i.height+' len='+r.headers.get('content-length')}catch(e){return n+' FAIL '+e.message}})).then(a=>{document.querySelector('#load').textContent=a.join(' | ')});
+</script>
 <script type="module">/**
  * @license
  * Copyright 2010-2024 Three.js Authors
