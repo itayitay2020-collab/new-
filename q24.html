@@ -1,0 +1,10 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>הופעה בבית</title><meta name="theme-color" content="#14070b">
+<script>if(/OculusBrowser|Quest/i.test(navigator.userAgent))location.replace('home-show-v24.html')</script>
+<style>*{box-sizing:border-box;margin:0}body{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#14070b;color:#fff3e2;font:17px/1.5 Heebo,"Arial Hebrew",Arial,sans-serif}h1{font-size:28px}button,a{font:inherit;font-weight:700;width:100%;max-width:340px;min-height:54px;border:0;border-radius:28px;display:grid;place-items:center;text-decoration:none;cursor:pointer}button{background:#ffc164;color:#2a0c06}a{background:#2b1219;color:#ffe9cc;box-shadow:inset 0 0 0 1.5px #ffc16488}:focus-visible{outline:3px solid #fff;outline-offset:3px}#m{min-height:26px}</style></head>
+<body><h1>הופעה בבית</h1><button id="s">שיתוף לקווסט</button><a href="home-show-v24.html">לפתוח כאן</a><p id="m" role="status"></p>
+<script>
+const u=location.origin+location.pathname,m=document.getElementById('m');
+document.getElementById('s').onclick=async()=>{m.textContent='';
+ if(navigator.share)try{await navigator.share({url:u});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(u);m.textContent='הלינק הועתק'}catch(e){m.textContent=u}};
+</script></body></html>
